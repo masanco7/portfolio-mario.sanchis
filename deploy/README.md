@@ -89,7 +89,7 @@ El vhost que está en uso es el del edge. No está en este repo: vive en
   sale 0 solo si el aviso llegó. Sin promoción no se revierte: se relanza
   `:actual` (con `--seco`, nada). `git pull` (120 s) y `docker build` (600 s)
   llevan `timeout`; `TimeoutStartSec=1800` los cubre y `TimeoutStopSec=300`
-  deja salir el aviso de un corte. `notify-telegram.sh` reintenta, esconde el
+  deja salir el aviso de un corte. `notify-telegram.sh` entrega primero cada aviso, sin recortar, a `/usr/local/bin/masanco-estado guardar` (panel de `masanco-hub.com`, repo masancoserver): tiene 5 s (7 hasta que se le mata), y si falla o no está instalado el aviso sale igual. Además, `notify-telegram.sh` reintenta, esconde el
   token del `ps` y sale distinto de 0 si no llega. Tras actualizar hay que
   reinstalar los tres scripts y las dos `.service` (+ `daemon-reload`), como en
   la guía.

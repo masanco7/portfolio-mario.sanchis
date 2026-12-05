@@ -16,6 +16,18 @@ set -uo pipefail
 # half character a byte cut leaves behind).
 export LC_ALL=C.UTF-8
 
+# Keep a copy for the masanco-hub.com panel (PF-028), before the credentials
+# are read and before the 3900-character cut: a notice Telegram never got is
+# still worth seeing there, whole. It can never block or fail the notice: no
+# program installed, nothing happens; 5 s at most (7 until SIGKILL, short on
+# purpose: this also runs while systemd is cutting the maintenance), and its
+# exit code is ignored. masanco-estado belongs to the masancoserver repo.
+ESTADO=/usr/local/bin/masanco-estado
+if [ -n "${1:-}" ] && [ -x "$ESTADO" ]; then
+    printf '%s' "$1" | timeout -k 2 5 "$ESTADO" guardar >/dev/null \
+        || echo "aviso: el panel no ha guardado el mensaje (se sigue con Telegram)" >&2
+fi
+
 ENV_FILE=/etc/portfolio.env
 
 [ -f "$ENV_FILE" ] || { echo "no existe $ENV_FILE" >&2; exit 1; }
