@@ -31,7 +31,9 @@ const ogImage = ogImageProp ?? `${siteUrl}/og-image.png`;
 const imageAlt = ogImageAlt ?? finalTitle;
 const finalOgDescription = description ?? t.meta.ogDescription;
 
-// Self-hosted fonts: only the weights global.css uses (Inter 400/500/600, JetBrains Mono 400/500).
+// Self-hosted fonts: only the weights global.css uses (Inter 400/500/600, JetBrains Mono 400/500),
+// plus the variable display face for headings.
+import '@fontsource-variable/bricolage-grotesque';
 import '@fontsource/inter/400.css';
 import '@fontsource/inter/500.css';
 import '@fontsource/inter/600.css';

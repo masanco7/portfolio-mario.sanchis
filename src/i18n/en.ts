@@ -26,7 +26,7 @@ export const ui: UiStrings = {
     cvLabel: 'CV',
   },
   hero: {
-    eyebrow: 'Founding Engineer at Lotto Check · Valencia',
+    current: 'Founding Engineer at Lotto Check · Valencia',
     name: 'Mario Sanchis<br/>Colomer.',
     title: '<strong>Full-Stack Developer</strong> · Salesforce',
     tagline: 'I build real things while I learn.',
@@ -41,7 +41,6 @@ export const ui: UiStrings = {
     file: '/cv-completo-en.pdf',
   },
   experience: {
-    sectionLabel: '02 — Experience',
     title: 'Experience and education.',
     items: [
       {
@@ -68,17 +67,12 @@ export const ui: UiStrings = {
     ],
   },
   salesforce: {
-    sectionLabel: '03 — Salesforce ecosystem',
     title: 'I also work with',
     titleAccent: 'Salesforce',
     lede: "Seven months of real Salesforce consulting experience during my internship at Capgemini DCX. I keep my Trailhead profile active and it's a path I haven't ruled out.",
     trailheadLabel: 'Trailhead · public profile',
     trailheadHeadline: 'Continuous, verifiable learning, day by day.',
-    statBadges: 'Badges',
-    statPoints: 'Points',
-    statTrails: 'Trails',
-    statRank: 'Rank',
-    rankValue: 'Expeditioner',
+    trailheadFacts: 'I have 77 badges, 21 trails and 66,200 points on Trailhead. The figures come from my public profile, linked below.',
     rankAria: 'Expeditioner Rank',
     expeditionerRank: 'Expeditioner Rank',
     trailheadCta: 'View Trailhead profile',
@@ -110,7 +104,6 @@ export const ui: UiStrings = {
     cvFile: '/cv-salesforce-en.pdf',
   },
   projects: {
-    sectionLabel: '01 — Featured projects',
     title: 'Three projects of my own.',
     intro: 'Web and full-stack. This is where I build: different stacks, real decisions, and things that get used every day.',
     moreTitle: 'More projects',
@@ -139,7 +132,6 @@ export const ui: UiStrings = {
     titleSuffix: 'Mario Sanchis Colomer · Portfolio',
   },
   stack: {
-    sectionLabel: '04 — Tech stack',
     title: 'The tools I work with.',
     salesforce: 'Salesforce',
     frontend: 'Frontend',
@@ -147,7 +139,6 @@ export const ui: UiStrings = {
     devops: 'Tools & DevOps',
   },
   about: {
-    sectionLabel: '05 — About me',
     title: "Who's behind the CV.",
     p1Html: "I'm <strong>Mario</strong>, a <strong>Computer Engineer</strong> from the University of Valencia (2026), and I've been building real software since before finishing my degree: <strong>TallerApp</strong> (my final degree project, graded 9 — Angular + NestJS + PostgreSQL), <strong>Gym Tracker</strong> (PWA in production) and, right now, a <strong>personal finance manager</strong> with React and Spring Boot.",
     p2Html: 'I work in an <strong>iterative and methodical</strong> way: I read before I write, prototype small, and only then scale. I use AI <strong>as a tool, not as a shortcut</strong>.',
@@ -166,7 +157,6 @@ export const ui: UiStrings = {
     factLocationCity: 'Valencia, Spain',
   },
   contact: {
-    sectionLabel: '06 — Contact',
     titleHtml: "Looking for someone who <em>builds with judgment</em>? Let's talk.",
     lede: 'Better a direct email than a form. I usually reply the same working day.',
     channelEmail: 'Email',

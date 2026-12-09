@@ -93,7 +93,9 @@ La v2 de la base añade lo que separa una app correcta de una app de primera:
 
 - **Paleta:** azul `oklch` como acento, superficies casi blancas / casi negras. Tema
   automático por sistema con interruptor manual (`msc-theme`).
-- **Tipografía:** Inter + JetBrains Mono (la de la base). Las tallas de portada
+- **Tipografía:** Bricolage Grotesque (`--font-display`) solo en títulos (`h1`-`h3`); Inter
+  para el texto corrido y JetBrains Mono para datos (las de la base). Los botones vuelven
+  de la pulsación con `--ease-out`, no con `--mh-ease-spring`. Las tallas de portada
   (`--fs-xl`, `--fs-2xl`, `--fs-3xl`) son fluidas con `clamp()` y propias del portfolio.
 - **Fichero de tokens:** `src/styles/global.css` (bloque `:root`).
 

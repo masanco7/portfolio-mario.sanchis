@@ -1,31 +1,58 @@
 ---
+import { Image } from 'astro:assets';
 import { getTranslations, type Lang } from '../i18n';
+import { projectDetails as detailsEs } from '../data/projectDetails.es';
+import { projectDetails as detailsEn } from '../data/projectDetails.en';
+import { getShot } from '../data/projectShots';
 
 const { lang = 'es' } = Astro.props as { lang?: Lang };
 const t = getTranslations(lang);
+
+// The product goes first: the hero shows the cover shot of the project that is
+// live, linked to its case page. Same bitmap and alt text as the case cover.
+const SHOWCASE_ID = 'gym-tracker';
+const showcase = (lang === 'es' ? detailsEs : detailsEn)[SHOWCASE_ID];
+const showcaseShot = showcase ? getShot(SHOWCASE_ID, showcase.hero.shot) : undefined;
 ---
 <section class="section hero" aria-labelledby="hero-name">
-  <div class="container">
-    <p class="hero-eyebrow hero-availability reveal">{t.hero.eyebrow}</p>
-    <h1 id="hero-name" class="hero-name reveal" set:html={t.hero.name}></h1>
-    <p class="hero-title reveal" set:html={t.hero.title}></p>
-    <p class="hero-tagline reveal">{t.hero.tagline}</p>
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <h1 id="hero-name" class="hero-name reveal" set:html={t.hero.name}></h1>
+      <p class="hero-title reveal" set:html={t.hero.title}></p>
+      <p class="hero-current reveal">{t.hero.current}</p>
+      <p class="hero-tagline reveal">{t.hero.tagline}</p>
 
-    <div class="hero-meta reveal" role="presentation">
-      <span><span class="dot" aria-hidden="true"></span>{t.hero.metaGym}</span>
-      <span>{t.hero.metaPolybot}</span>
-      <span>{t.hero.metaFinance}</span>
+      <div class="hero-meta reveal" role="presentation">
+        <span><span class="dot" aria-hidden="true"></span>{t.hero.metaGym}</span>
+        <span>{t.hero.metaPolybot}</span>
+        <span>{t.hero.metaFinance}</span>
+      </div>
+
+      <div class="hero-ctas reveal">
+        <a class="btn btn-primary" href="#proyectos">
+          {t.hero.ctaProjects}
+          <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13L13 3M6 3h7v7"/></svg>
+        </a>
+        <a class="btn btn-secondary" href={t.cv.file} download>
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v8m0 0l3-3m-3 3L5 7M3 13h10"/></svg>
+          {t.cv.label}
+        </a>
+      </div>
     </div>
 
-    <div class="hero-ctas reveal">
-      <a class="btn btn-primary" href="#proyectos">
-        {t.hero.ctaProjects}
-        <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13L13 3M6 3h7v7"/></svg>
+    {showcase && showcaseShot && (
+      <a class="hero-shot reveal" href={`${t.projectCase.basePath}/${SHOWCASE_ID}/`}>
+        <Image
+          src={showcaseShot}
+          alt={showcase.hero.alt}
+          widths={[640, 960, 1280]}
+          sizes="(min-width: 1024px) 640px, 92vw"
+          format="webp"
+          quality={70}
+          loading="eager"
+          decoding="async"
+        />
       </a>
-      <a class="btn btn-secondary" href={t.cv.file} download>
-        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v8m0 0l3-3m-3 3L5 7M3 13h10"/></svg>
-        {t.cv.label}
-      </a>
-    </div>
+    )}
   </div>
 </section>
