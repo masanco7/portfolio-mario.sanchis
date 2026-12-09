@@ -28,9 +28,12 @@ export const ui = {
     name: 'Mario Sanchis<br/>Colomer.',
     title: '<strong>Full-Stack Developer</strong> · Salesforce',
     tagline: 'Construyo cosas reales mientras aprendo.',
-    metaGym: 'Gym Tracker en producción',
-    metaPolybot: 'Polybot en simulación',
-    metaFinance: 'Finance Manager en desarrollo',
+    /** Right column of the hero: own products and where each one stands. */
+    products: [
+      { id: 'gym-tracker', name: 'Gym Tracker', status: 'En producción' },
+      { id: 'polybot', name: 'Polybot', status: 'En simulación' },
+      { id: 'finance-manager', name: 'Finance Manager', status: 'En desarrollo' },
+    ],
     ctaProjects: 'Ver proyectos',
   },
   /** CV for this language; shared by the hero, the header and the contact section. */
