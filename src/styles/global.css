@@ -414,37 +414,55 @@ p, li { text-wrap: pretty; }
     padding-bottom: var(--sp-10);
   }
 }
-/* Copy on the left, the live product on the right, running off the edge */
+/* Copy on the left, own products on the right, sitting on the baseline of the CTAs */
 .hero-grid {
   display: grid;
   gap: var(--sp-7);
 }
 .hero-copy { min-width: 0; }
-.hero-shot {
-  display: block;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--r-lg);
-  box-shadow: var(--shadow-lg);
-  background: var(--bg-elev);
-}
-.hero-shot img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: left top;
-}
-@media (max-width: 1023px) {
-  .hero-shot { aspect-ratio: 16 / 9; }
-}
 @media (min-width: 1024px) {
   .hero-grid {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-    align-items: center;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    align-items: end;
     gap: var(--sp-8);
   }
-  .hero-shot { margin-right: calc(-1 * var(--sp-9)); }
+}
+.hero-products {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--border-strong);
+}
+.hero-products li { border-bottom: 1px solid var(--border); }
+.hero-product {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  padding: var(--sp-4) 0;
+}
+.hero-product-name {
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  color: var(--fg);
+  transition: color var(--dur-fast) ease;
+}
+a.hero-product:hover .hero-product-name { color: var(--accent); }
+.hero-product-status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--fs-sm);
+  color: var(--fg-muted);
+  white-space: nowrap;
+}
+.hero-product-status .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--success-dot);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--success-dot) 22%, transparent);
 }
 .hero-name {
   font-size: var(--fs-3xl);
@@ -477,26 +495,6 @@ p, li { text-wrap: pretty; }
   max-width: 36ch;
   margin: 0 0 var(--sp-7) 0;
   line-height: var(--lh-snug);
-}
-.hero-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-2) var(--sp-5);
-  font-family: var(--font-mono);
-  font-size: var(--fs-xs);
-  color: var(--fg-faint);
-  margin: 0 0 var(--sp-6) 0;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-}
-.hero-meta span { display: inline-flex; align-items: center; gap: var(--sp-2); }
-.hero-meta .dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--success-dot);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--success-dot) 22%, transparent);
-  display: inline-block;
 }
 .hero-ctas {
   display: flex;

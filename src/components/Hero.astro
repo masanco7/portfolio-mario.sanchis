@@ -1,18 +1,18 @@
 ---
-import { Image } from 'astro:assets';
 import { getTranslations, type Lang } from '../i18n';
 import { projectDetails as detailsEs } from '../data/projectDetails.es';
 import { projectDetails as detailsEn } from '../data/projectDetails.en';
-import { getShot } from '../data/projectShots';
 
 const { lang = 'es' } = Astro.props as { lang?: Lang };
 const t = getTranslations(lang);
 
-// The product goes first: the hero shows the cover shot of the project that is
-// live, linked to its case page. Same bitmap and alt text as the case cover.
-const SHOWCASE_ID = 'gym-tracker';
-const showcase = (lang === 'es' ? detailsEs : detailsEn)[SHOWCASE_ID];
-const showcaseShot = showcase ? getShot(SHOWCASE_ID, showcase.hero.shot) : undefined;
+// Own products on the right, each linked to its case page when it has one.
+const details = lang === 'es' ? detailsEs : detailsEn;
+const products = t.hero.products.map((p, i) => ({
+  ...p,
+  live: i === 0,
+  href: details[p.id] ? `${t.projectCase.basePath}/${p.id}/` : undefined,
+}));
 ---
 <section class="section hero" aria-labelledby="hero-name">
   <div class="container hero-grid">
@@ -21,12 +21,6 @@ const showcaseShot = showcase ? getShot(SHOWCASE_ID, showcase.hero.shot) : undef
       <p class="hero-title reveal" set:html={t.hero.title}></p>
       <p class="hero-current reveal">{t.hero.current}</p>
       <p class="hero-tagline reveal">{t.hero.tagline}</p>
-
-      <div class="hero-meta reveal" role="presentation">
-        <span><span class="dot" aria-hidden="true"></span>{t.hero.metaGym}</span>
-        <span>{t.hero.metaPolybot}</span>
-        <span>{t.hero.metaFinance}</span>
-      </div>
 
       <div class="hero-ctas reveal">
         <a class="btn btn-primary" href="#proyectos">
@@ -40,19 +34,20 @@ const showcaseShot = showcase ? getShot(SHOWCASE_ID, showcase.hero.shot) : undef
       </div>
     </div>
 
-    {showcase && showcaseShot && (
-      <a class="hero-shot reveal" href={`${t.projectCase.basePath}/${SHOWCASE_ID}/`}>
-        <Image
-          src={showcaseShot}
-          alt={showcase.hero.alt}
-          widths={[640, 960, 1280]}
-          sizes="(min-width: 1024px) 640px, 92vw"
-          format="webp"
-          quality={70}
-          loading="eager"
-          decoding="async"
-        />
-      </a>
-    )}
+    <ul class="hero-products reveal" role="list">
+      {products.map((p) => (
+        <li>
+          {p.href
+            ? <a class="hero-product" href={p.href}>
+                <span class="hero-product-name">{p.name}</span>
+                <span class="hero-product-status">{p.live && <span class="dot" aria-hidden="true"></span>}{p.status}</span>
+              </a>
+            : <span class="hero-product">
+                <span class="hero-product-name">{p.name}</span>
+                <span class="hero-product-status">{p.status}</span>
+              </span>}
+        </li>
+      ))}
+    </ul>
   </div>
 </section>
