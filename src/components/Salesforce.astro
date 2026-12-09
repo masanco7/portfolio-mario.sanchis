@@ -7,7 +7,6 @@ const t = getTranslations(lang);
 <section id="salesforce" class="sf" aria-labelledby="sf-title">
   <div class="container">
     <header class="sf-header reveal">
-      <p class="section-label">{t.salesforce.sectionLabel}</p>
       <h2 id="sf-title" class="sf-title">
         {t.salesforce.title} <span class="sf-title-accent">{t.salesforce.titleAccent}</span>.
       </h2>
@@ -18,24 +17,7 @@ const t = getTranslations(lang);
       <p class="trailhead-label">{t.salesforce.trailheadLabel}</p>
       <h3 id="trailhead-title" class="trailhead-headline">{t.salesforce.trailheadHeadline}</h3>
 
-      <dl class="trailhead-stats">
-        <div class="stat">
-          <dt class="stat-label">{t.salesforce.statBadges}</dt>
-          <dd class="stat-num">77</dd>
-        </div>
-        <div class="stat">
-          <dt class="stat-label">{t.salesforce.statPoints}</dt>
-          <dd class="stat-num">{lang === 'es' ? '66.200' : '66,200'}</dd>
-        </div>
-        <div class="stat">
-          <dt class="stat-label">{t.salesforce.statTrails}</dt>
-          <dd class="stat-num">21</dd>
-        </div>
-        <div class="stat">
-          <dt class="stat-label">{t.salesforce.statRank}</dt>
-          <dd class="stat-num stat-num--text">{t.salesforce.rankValue}</dd>
-        </div>
-      </dl>
+      <p class="trailhead-facts">{t.salesforce.trailheadFacts}</p>
 
       <div class="trailhead-foot">
         <span class="expeditioner" aria-label={t.salesforce.rankAria}>

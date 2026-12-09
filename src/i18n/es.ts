@@ -24,7 +24,7 @@ export const ui = {
     cvLabel: 'CV',
   },
   hero: {
-    eyebrow: 'Founding Engineer en Lotto Check · Valencia',
+    current: 'Founding Engineer en Lotto Check · Valencia',
     name: 'Mario Sanchis<br/>Colomer.',
     title: '<strong>Full-Stack Developer</strong> · Salesforce',
     tagline: 'Construyo cosas reales mientras aprendo.',
@@ -39,7 +39,6 @@ export const ui = {
     file: '/cv-completo.pdf',
   },
   experience: {
-    sectionLabel: '02 — Experiencia',
     title: 'Experiencia y formación.',
     items: [
       {
@@ -66,17 +65,12 @@ export const ui = {
     ],
   },
   salesforce: {
-    sectionLabel: '03 — Ecosistema Salesforce',
     title: 'También trabajo con',
     titleAccent: 'Salesforce',
     lede: 'Siete meses de experiencia real en consultoría Salesforce durante mis prácticas en Capgemini DCX. Sigo manteniendo el perfil Trailhead activo y es una vía que no descarto.',
     trailheadLabel: 'Trailhead · perfil público',
     trailheadHeadline: 'Aprendizaje continuo y verificable, día a día.',
-    statBadges: 'Insignias',
-    statPoints: 'Puntos',
-    statTrails: 'Rutas',
-    statRank: 'Rango',
-    rankValue: 'Expeditioner',
+    trailheadFacts: 'Llevo 77 insignias, 21 rutas y 66.200 puntos en Trailhead. Las cifras salen de mi perfil público, enlazado aquí abajo.',
     rankAria: 'Rango Expeditioner',
     expeditionerRank: 'Expeditioner Rank',
     trailheadCta: 'Ver perfil Trailhead',
@@ -108,7 +102,6 @@ export const ui = {
     cvFile: '/cv-salesforce.pdf',
   },
   projects: {
-    sectionLabel: '01 — Proyectos destacados',
     title: 'Tres proyectos propios.',
     intro: 'Web y full-stack. Aquí es donde construyo: stacks distintos, decisiones reales y cosas que se usan a diario.',
     moreTitle: 'Más proyectos',
@@ -137,7 +130,6 @@ export const ui = {
     titleSuffix: 'Mario Sanchis Colomer · Portfolio',
   },
   stack: {
-    sectionLabel: '04 — Stack técnico',
     title: 'Las herramientas con las que trabajo.',
     salesforce: 'Salesforce',
     frontend: 'Frontend',
@@ -145,7 +137,6 @@ export const ui = {
     devops: 'Tools & DevOps',
   },
   about: {
-    sectionLabel: '05 — Sobre mí',
     title: 'Quién está detrás del CV.',
     p1Html: 'Soy <strong>Mario</strong>, <strong>Ingeniero Informático</strong> por la Universidad de Valencia (2026), y construyo software real desde antes de terminar la carrera: <strong>TallerApp</strong> (mi TFG, nota 9 — Angular + NestJS + PostgreSQL), <strong>Gym Tracker</strong> (PWA en producción) y ahora mismo un <strong>gestor de finanzas personales</strong> con React y Spring Boot.',
     p2Html: 'Trabajo de manera <strong>iterativa y ordenada</strong>: leo antes de escribir, prototipo en pequeño y solo entonces escalo. Uso IA <strong>como herramienta, no como atajo</strong>.',
@@ -164,7 +155,6 @@ export const ui = {
     factLocationCity: 'Valencia, España',
   },
   contact: {
-    sectionLabel: '06 — Contacto',
     titleHtml: '¿Buscas a alguien que <em>construye con criterio</em>? Hablemos.',
     lede: 'Mejor un email directo que un formulario. Suelo responder el mismo día laborable.',
     channelEmail: 'Email',
