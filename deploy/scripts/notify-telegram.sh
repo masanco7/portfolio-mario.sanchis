@@ -25,15 +25,19 @@ mensaje="${1:?uso: $0 \"mensaje\"}"
 # 5 s at most (7 until SIGKILL), short on purpose: this also runs while systemd
 # is cutting the maintenance.
 ESTADO=/usr/local/bin/masanco-estado
+# Its stderr is left alone on purpose: it is the only explanation of a failure
+# and it ends up in the caller's journal.
 resultado=""
+codigo="not installed"
 if [ -x "$ESTADO" ]; then
-    resultado="$(printf '%s' "$mensaje" | timeout -k 2 5 "$ESTADO" guardar 2>/dev/null || true)"
+    codigo=0
+    resultado="$(printf '%s' "$mensaje" | timeout -k 2 5 "$ESTADO" guardar)" || codigo=$?
 fi
 if [ -n "$resultado" ]; then
     exit 0
 fi
 
 # There is no second channel any more: leave a trace in the journal.
-logger -t notify-telegram-portfolio "notice NOT stored in the panel: $(printf '%s' "$mensaje" | head -n 1 | head -c 200)"
+logger -t notify-telegram-portfolio "notice NOT stored in the panel (masanco-estado: ${codigo}): $(printf '%s' "$mensaje" | head -n 1 | head -c 200)"
 echo "el panel no ha guardado el aviso" >&2
 exit 1
