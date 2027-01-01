@@ -18,7 +18,7 @@ queda qué es cada fichero y por qué está hecho así.
 | `docker/update.sh` | Redespliegue manual con vuelta atrás automática | se ejecuta desde el repo (`sudo bash .../update.sh`) |
 | `scripts/mantenimiento.sh` | Mantenimiento de los sábados (candidato → canario → promoción) | copiado a `/usr/local/lib/portfolio-mantenimiento/` (root) |
 | `scripts/avisar-fallo.sh` | Aviso cuando el mantenimiento muere sin llegar a su `trap` | copiado a `/usr/local/lib/portfolio-mantenimiento/` (root) |
-| `scripts/notify-telegram.sh` | Envío al bot de Telegram propio del proyecto | copiado a `/usr/local/bin/notify-telegram-portfolio.sh` |
+| `scripts/notify-telegram.sh` | Entrega cada aviso al panel de `masanco-hub.com` (desde PF-031 ya no envía a Telegram; conserva el nombre) | copiado a `/usr/local/bin/notify-telegram-portfolio.sh` |
 | `systemd/portfolio-mantenimiento.{service,timer}` | Sábados 02:00 Europe/Madrid | copiados a `/etc/systemd/system/` |
 | `systemd/portfolio-mantenimiento-fallo.service` | Lo dispara `OnFailure=` | copiado a `/etc/systemd/system/` |
 
@@ -70,7 +70,7 @@ El vhost que está en uso es el del edge. No está en este repo: vive en
   invoca `mantenimiento.sh`) y va a `/usr/local/bin/notify-telegram-portfolio.sh`
   (`root:root`, 750). Tras su `git pull`, `mantenimiento.sh` compara (`cmp`)
   las tres copias del repo con las instaladas; si alguna difiere, no se
-  autoinstala nada — lo añade al informe de Telegram como aviso, con el
+  autoinstala nada — lo añade al informe como aviso, con el
   comando de reinstalación exacto para cada destino, para que Mario
   reinstale a mano. Cambiar código que corre como root exige una acción
   deliberada, no un `git pull`.
@@ -89,8 +89,7 @@ El vhost que está en uso es el del edge. No está en este repo: vive en
   sale 0 solo si el aviso llegó. Sin promoción no se revierte: se relanza
   `:actual` (con `--seco`, nada). `git pull` (120 s) y `docker build` (600 s)
   llevan `timeout`; `TimeoutStartSec=1800` los cubre y `TimeoutStopSec=300`
-  deja salir el aviso de un corte. `notify-telegram.sh` entrega primero cada aviso, sin recortar, a `/usr/local/bin/masanco-estado guardar` (panel de `masanco-hub.com`, repo masancoserver): tiene 5 s (7 hasta que se le mata), y si falla o no está instalado el aviso sale igual. Además, `notify-telegram.sh` reintenta, esconde el
-  token del `ps` y sale distinto de 0 si no llega. Tras actualizar hay que
+  deja salir el aviso de un corte. `notify-telegram.sh` entrega cada aviso, sin recortar, a `/usr/local/bin/masanco-estado guardar` (panel de `masanco-hub.com`, repo masancoserver), que tiene 5 s (7 hasta que se le mata). Desde PF-031 (2027-01-01) no hay Telegram: el panel es el único canal, y es él quien empuja al móvil los «mirar» y «fallo». Si el panel no guarda el aviso, el script sale con 1 y deja una línea en el journal (`journalctl -t notify-telegram-portfolio`); no hay segundo canal. Tras actualizar hay que
   reinstalar los tres scripts y las dos `.service` (+ `daemon-reload`), como en
   la guía.
 - **La limpieza de imágenes del sábado no lleva `-a`.** `docker image prune -f`

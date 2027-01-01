@@ -22,7 +22,7 @@ ningún entorno alternativo al que volver.
 | Usuario de servicio | `portfolio` (uid/gid 1500), home `/opt/portfolio` |
 | Código | `/opt/portfolio/repo` (**el clon está en `repo/`**, no en la raíz del home) |
 | Datos | ninguno: el sitio va horneado en la imagen y el contenedor es `read_only` |
-| Secretos | `/etc/portfolio.env` (600 root): `PORTFOLIO_PORT`, `TELEGRAM_TOKEN`, `TELEGRAM_CHAT_ID` |
+| Secretos | `/etc/portfolio.env` (600 root): `PORTFOLIO_PORT`. `TELEGRAM_TOKEN` y `TELEGRAM_CHAT_ID` siguen en el fichero pero nadie los lee desde PF-031 (2027-01-01) |
 | Mantenimiento | sábados 02:00 Europe/Madrid (+0-10 min aleatorios), `portfolio-mantenimiento.timer` |
 | Repo | https://github.com/masanco7/portfolio-mario.sanchis (público; el servidor clona por HTTPS sin credenciales) |
 
@@ -135,8 +135,8 @@ generados. Reconstruir el servicio desde cero:
 
 1. Crear el usuario `portfolio` (1500), clonar el repo en `/opt/portfolio/repo` y
    crear la red `edge` si no existe.
-2. Crear `/etc/portfolio.env` (600 root) con `PORTFOLIO_PORT=8110` y el token y
-   el chat del bot de Telegram del portfolio.
+2. Crear `/etc/portfolio.env` (600 root) con `PORTFOLIO_PORT=8110`. El token y el chat de
+   Telegram ya no hacen falta (PF-031).
 3. Lanzar `sudo bash /opt/portfolio/repo/deploy/docker/update.sh`.
 4. Instalar el mantenimiento: copiar `mantenimiento.sh` y `avisar-fallo.sh` a
    `/usr/local/lib/portfolio-mantenimiento/`, `notify-telegram.sh` a
@@ -177,7 +177,7 @@ Pasos de `deploy/scripts/mantenimiento.sh`:
    `:actual`. Después recrea el contenedor.
 7. Comprueba el puerto 8110 y el camino real a través de `edge-proxy`.
 8. Limpia las imágenes de más de 30 días.
-9. Envía el informe por Telegram.
+9. Entrega el informe al panel de `masanco-hub.com` (sin Telegram desde PF-031).
 
 Si el fallo llega después de promocionar, revierte sin consultar el estado de
 salud. Si el proceso muere sin llegar a su `trap` (OOM, timeout, kill -9),
@@ -240,7 +240,7 @@ script).
 `mantenimiento.sh` no se reinstala solo: tras su `git pull`, compara (`cmp`)
 las tres copias del repo (`mantenimiento.sh`, `avisar-fallo.sh` y
 `notify-telegram.sh`) con las instaladas y, si alguna difiere, no toca nada —
-lo deja como aviso en el informe de Telegram del sábado, con el comando de
+lo deja como aviso en el informe del sábado, con el comando de
 reinstalación exacto para cada destino, para que la reinstalación sea una
 decisión de Mario, no un efecto secundario del `git pull`.
 
@@ -251,7 +251,7 @@ systemctl list-timers portfolio-mantenimiento.timer
 sudo journalctl -u portfolio-mantenimiento --since '1 day ago'
 sudo journalctl -u portfolio-mantenimiento-fallo --since '1 day ago'
 sudo /usr/local/lib/portfolio-mantenimiento/mantenimiento.sh --seco          # ensayo, no promociona
-sudo /usr/local/lib/portfolio-mantenimiento/mantenimiento.sh --sin-aviso     # sin Telegram
+sudo /usr/local/lib/portfolio-mantenimiento/mantenimiento.sh --sin-aviso     # sin entregar el informe al panel
 sudo systemctl start portfolio-mantenimiento                                 # la ejecución de verdad
 ```
 
@@ -291,8 +291,8 @@ No se commitea desde el servidor. `git add -A` no expone secretos aquí (el
    recreado con un `PORTFOLIO_PORT` distinto en el entorno. Recréalo con
    `--env-file` como en «Operar» y revisa ese fichero.
 6. **El informe del sábado no ha llegado.** Revisa `journalctl` de las dos
-   units. Si `notify-telegram-portfolio.sh` devuelve «chat not found», pulsa
-   Start en el bot desde Telegram.
+   units y `journalctl -t notify-telegram-portfolio`: desde PF-031 el informe solo va al
+   panel de `masanco-hub.com`, y si el panel no lo guarda queda ahí una línea con el motivo.
 7. **He cambiado un CV o la imagen OG y sigue saliendo la versión vieja.**
    Cloudflare los cachea: el 2026-09-17 `cv-completo.pdf` salía con
    `cf-cache-status: HIT` y `max-age=14400`. Purga la URL en Cloudflare
